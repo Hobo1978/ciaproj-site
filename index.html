@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIAPROJ — Companhia de Projetos</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:#ffffff;
+color:#111;
+line-height:1.7
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 70px;
+background:rgba(255,255,255,0.9);
+backdrop-filter:blur(10px);
+z-index:1000
+}
+
+header img{
+height:44px
+}
+
+nav a{
+margin-left:36px;
+text-decoration:none;
+color:#111;
+font-size:13px;
+letter-spacing:.15em;
+text-transform:uppercase
+}
+
+nav a:hover{opacity:.5}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background-image:url('berlitz concept 2.jpg');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white
+}
+
+.hero-overlay{
+background:rgba(0,0,0,.35);
+padding:70px 90px
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:64px;
+font-weight:400;
+letter-spacing:.05em;
+margin:0
+}
+
+.hero p{
+margin-top:18px;
+font-size:18px;
+font-weight:300
+}
+
+/* SECTIONS */
+
+section{
+padding:140px 10%;
+max-width:1600px;
+margin:auto
+}
+
+.section-title{
+font-family:'Playfair Display',serif;
+font-size:42px;
+margin-bottom:70px
+}
+
+/* PROJECT GRID */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+gap:70px
+}
+
+.project{
+transition:.5s
+}
+
+.project:hover{transform:translateY(-6px)}
+
+.project img{
+width:100%;
+height:380px;
+object-fit:cover
+}
+
+.project h3{
+margin-top:24px;
+font-size:22px;
+font-weight:500
+}
+
+.project p{
+margin-top:10px;
+color:#555;
+max-width:520px
+}
+
+/* PROJECT PAGE STYLE */
+
+.project-page{
+margin-top:40px
+}
+
+.project-gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+margin-top:40px
+}
+
+.project-gallery img{
+width:100%;
+height:420px;
+object-fit:cover
+}
+
+.project-text{
+max-width:700px
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:90px;
+align-items:center
+}
+
+.about img{
+width:100%;
+height:500px;
+object-fit:cover
+}
+
+.about p{max-width:600px}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+padding-top:60px
+}
+
+.contact p{
+margin:10px 0;
+font-size:18px
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:60px 20px;
+font-size:14px;
+color:#777
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.92);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000
+}
+
+.modal img{
+max-width:92%;
+max-height:92%
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+header{padding:18px 25px}
+
+.hero h1{font-size:40px}
+
+section{padding:100px 8%}
+
+.about{grid-template-columns:1fr}
+
+.project-gallery{grid-template-columns:1fr}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="Logo PNG.png" alt="CIAPROJ">
+
+<nav>
+<a href="#projetos">Projetos</a>
+<a href="#sobre">Estúdio</a>
+<a href="#contato">Contato</a>
+</nav>
+</header>
+
+
+<div class="hero">
+
+<div class="hero-overlay">
+
+<h1>CIAPROJ</h1>
+<p>Companhia de Projetos — Arquitetura Contemporânea</p>
+
+</div>
+
+</div>
+
+
+<section id="projetos">
+
+<h2 class="section-title">Projetos Selecionados</h2>
+
+<div class="projects">
+
+<div class="project" onclick="openImage('berlitz concept 2.jpg')">
+
+<img src="berlitz concept 2.jpg">
+
+<h3>Auditório Berlitz</h3>
+
+<p>Projeto conceitual premiado desenvolvido para concurso internacional. A proposta explora espacialidade imersiva, acústica e tecnologia aplicada ao espaço cultural.</p>
+
+</div>
+
+
+<div class="project" onclick="openImage('Casa Azul 01.jpg')">
+
+<img src="Casa Azul 01.jpg">
+
+<h3>Residência Azul</h3>
+
+<p>Residência contemporânea localizada em Cabo Frio, Rio de Janeiro. O projeto explora integração total com o oceano através de grandes planos horizontais, terraços e piscinas infinitas.</p>
+
+</div>
+
+
+<div class="project" onclick="openImage('kitchen 3.jpg')">
+
+<img src="kitchen 3.jpg">
+
+<h3>Interior Residencial — Cozinha</h3>
+
+<p>Projeto de interiores com linguagem minimalista, materiais naturais e iluminação equilibrada.</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="project-page">
+
+<h2 class="section-title">Galeria de Projeto</h2>
+
+<div class="project-gallery">
+
+<img src="Casa Azul 01.jpg" onclick="openImage(this.src)">
+<img src="berlitz concept 2.jpg" onclick="openImage(this.src)">
+
+</div>
+
+</section>
+
+
+<section id="sobre">
+
+<div class="about">
+
+<div>
+
+<h2 class="section-title">O Estúdio</h2>
+
+<p>A CIAPROJ — Companhia de Projetos é um estúdio de arquitetura dedicado ao desenvolvimento de projetos contemporâneos, conceituais e residenciais.</p>
+
+<p>O trabalho do escritório busca integrar arquitetura, paisagem e experiência espacial, explorando soluções formais claras e linguagem arquitetônica contemporânea.</p>
+
+<p>O estúdio atua no desenvolvimento de residências, interiores, concursos de arquitetura e projetos autorais.</p>
+
+</div>
+
+<img src="Casa Azul 01.jpg">
+
+</div>
+
+</section>
+
+
+<section id="contato">
+
+<div class="contact">
+
+<h2 class="section-title">Contato</h2>
+
+<p>contato@ciaproj.com.br</p>
+<p>@ciaproj</p>
+<p>Brasil</p>
+
+</div>
+
+</section>
+
+
+<footer>
+
+© 2026 CIAPROJ — Companhia de Projetos
+
+</footer>
+
+
+<div class="modal" id="modal" onclick="closeImage()">
+<img id="modalImg">
+</div>
+
+
+<script>
+
+function openImage(src){
+
+const modal = document.getElementById('modal')
+const img = document.getElementById('modalImg')
+
+img.src = src
+modal.style.display = 'flex'
+
+}
+
+function closeImage(){
+
+const modal = document.getElementById('modal')
+modal.style.display = 'none'
+
+}
+
+</script>
+
+</body>
+</html>
+logo.png
+berlitz.jpg
+casa-azul.jpg
+kitchen.jpg
